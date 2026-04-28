@@ -1,0 +1,45 @@
+spec_version: 1
+name: email_triage_env
+version: "1.0.0"
+type: typed
+description: "AI Email Triage and Response Environment for simulating professional inbox management."
+runtime:
+  python: ">=3.10"
+app: "env.environment:app"
+port: 7860
+max_concurrent_envs: 1
+
+action_space:
+  type: "dict"
+  properties:
+    type:
+      type: "string"
+      enum: ["reply", "archive", "forward", "delete", "next"]
+      description: "Action to perform on an email."
+    email_id:
+      type: "string"
+      description: "Identifier of the target email."
+    payload:
+      type: "string"
+      description: "Optional payload for reply/forward actions."
+
+observation_space:
+  type: "dict"
+  properties:
+    current_email:
+      type: "object"
+      description: "Current focused email."
+    inbox:
+      type: "array"
+      items: { type: "object" }
+      description: "Remaining unhandled emails."
+    action_history:
+      type: "array"
+      items: { type: "string" }
+      description: "Log of actions."
+
+requirements:
+  - pydantic
+  - openai
+  - pyyaml
+  - python >= 3.10
